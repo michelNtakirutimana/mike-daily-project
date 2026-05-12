@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UTB Application Form</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f4f4; }
+        .form-container { 
+            width: 350px; 
+            margin: 50px auto; 
+            padding: 20px; 
+            background: white; 
+            border-top: 5px solid blue; /* Ibara rya UTB */
+        }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; }
+        .btn { background-color: blue; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>UTB Admission Form</h2>
+    <form id="appForm">
+        <label>Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        
+        <label>Faculty:</label>
+        <select id="faculty">
+            <option>Computer Engineering</option>
+            <option>Business Management</option>
+            <option>Hotel Management</option>
+        </select>
+
+        <input type="button" class="btn" value="Submit Application" onclick="checkForm()">
+    </form>
+</div>
+
+<script>
+    function checkForm() {
+        let name = document.getElementById("name").value;
+        if (name == "") {
+            alert("Nyamuneka andika izina ryawe!");
+        } else {
+            alert("Murakoze " + name + ", ifomu yawe yakiriwe!");
+            document.body.style.backgroundColor = "lightgreen";
+        }
+    }
+</script>
+
+</body>
+</html>

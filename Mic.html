@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg, #0f172a, #1e3a8a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 8px;
+            margin-top: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 85%;
+            border-radius: 5px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .result {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🌦️ Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    async function getWeather() {
+        let city = document.getElementById("city").value;
+        let result = document.getElementById("result");
+
+        if(city === "") {
+            result.innerHTML = "Please enter a city ❌";
+            return;
+        }
+
+        // API KEY (you can replace with your own from openweathermap.org)
+        let apiKey = "8bf5c8f64971c31a84c53512397a6fcc";
+
+        let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+        try {
+            let response = await fetch(url);
+            let data = await response.json();
+
+            if(data.cod === "404") {
+                result.innerHTML = "City not found ❌";
+                return;
+            }
+
+            result.innerHTML = `
+                <h3>${data.name}</h3>
+                <p>🌡️ Temperature: ${data.main.temp}°C</p>
+                <p>🌥️ Weather: ${data.weather[0].description}</p>
+                <p>💨 Wind: ${data.wind.speed} m/s</p>
+            `;
+
+        } catch(error) {
+            result.innerHTML = "Error fetching data ❌";
+        }
+    }
+</script>
+
+</body>
+</html>
